@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SONDA — evaluare de securitate a site-urilor</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:2rem auto;padding:0 1rem}
+input[type=text],input[type=password],input[type=number],select{width:100%;padding:.6rem;font-size:1rem;box-sizing:border-box;margin:.2rem 0}
+button{padding:.6rem 1.1rem;font-size:1rem;margin:.4rem .3rem 0 0;cursor:pointer}
+fieldset{margin-top:1rem;border:1px solid #8886;border-radius:8px}.row{display:flex;gap:1rem;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+#msg{margin-top:1rem;white-space:pre-wrap}code{background:#8882;padding:0 .3rem}progress{width:100%}
+</style></head><body>
+<h1>SONDA</h1>
+<p>Scanare pasivă: headere, TLS, cookie-uri, e-mail (SPF/DKIM/DMARC), fișiere expuse, JS vulnerabil, chei API expuse.</p>
+<form id="f"><label>Adresa site-ului<input type="text" id="u" placeholder="exemplu.ro" required autofocus></label>
+<div class="row"><label>Pagini de verificat<input type="number" id="p" min="1" max="200" value="1"></label>
+<label>Limba raportului<select id="l"><option value="ro">Română</option><option value="en">English</option><option value="hu">Magyar</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="uk">Українська</option><option value="sr">Српски</option><option value="tr">Türkçe</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="pl">Polski</option><option value="cs">Čeština</option><option value="ru">Русский</option><option value="el">Ελληνικά</option><option value="it">Italiano</option><option value="hr">Hrvatski</option><option value="sq">Shqip</option><option value="mk">Македонски</option><option value="hy">Հայերեն</option><option value="yi">ייִדיש</option></select></label></div>
+<fieldset><legend>Opțiuni pentru domenii proprii (verificate)</legend>
+<label><input type="checkbox" id="r"> Randare JavaScript (site-uri SPA; cere Chrome pe server)</label><br>
+<label><input type="checkbox" id="a"> Teste active (ne-distructive)</label><br>
+<label><input type="checkbox" id="c"> Confirm că sunt autorizat să testez acest domeniu</label>
+<div><button type="button" id="v">1. Obține cod de verificare</button><button type="button" id="k">2. Verifică</button><button type="button" id="h">Istoric</button></div></fieldset>
+<label>Cheie API (dacă serverul o cere)<input type="password" id="key" autocomplete="off"></label>
+<button>Scanează</button></form><progress id="pg" hidden></progress><div id="msg" role="status" aria-live="polite"></div>
+<script>
+const $ = (i) => document.getElementById(i), msg = (t) => { $('msg').textContent = t; };
+const hdr = () => ({ 'content-type': 'application/json', ...($('key').value ? { authorization: `Bearer ${$('key').value}` } : {}) });
+const post = (p, b) => fetch(p, { method: 'POST', headers: hdr(), body: JSON.stringify(b) }).then((r) => r.json());
+$('v').onclick = async () => { const r = await post('/api/verify', { host: $('u').value }); msg(r.error ?? `Publicați TXT ${r.dns.name} = ${r.token}\nSAU fișierul ${r.file.url} cu conținutul ${r.token}`); };
+$('k').onclick = async () => { const r = await post('/api/verify/check', { host: $('u').value }); msg(r.error ?? (r.verified ? `Verificat (${r.method}).` : 'Încă neverificat.')); };
+$('h').onclick = () => { const u = $('u').value.trim(); if (u) location.href = `/h?url=${encodeURIComponent(u)}`; };
+$('f').onsubmit = async (e) => { e.preventDefault(); msg('Se pornește…'); $('pg').hidden = false;
+  const r = await post('/api/scans', { url: $('u').value, pages: Number($('p').value) || 1, render: $('r').checked, active: $('a').checked, confirm: $('c').checked });
+  if (r.error) { $('pg').hidden = true; return msg(r.error); }
+  for (let i = 0; i < 1800; i++) {
+    const s = await fetch(r.api).then((x) => x.json());
+    if (s.status === 'done') { location.href = `${r.report}?lang=${$('l').value}`; return; }
+    if (s.status === 'error') { $('pg').hidden = true; return msg(s.progress); }
+    msg(s.progress || 'în coadă…'); await new Promise((t) => setTimeout(t, 1000));
+  }
+};
+</script></body></html>

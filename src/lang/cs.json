@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Zpráva SONDA",
+  "title": "Bezpečnostní zpráva",
+  "score": "Skóre",
+  "risk": "Riziko",
+  "fix": "Náprava",
+  "pages": "Stránky",
+  "ok": "OK",
+  "sev": {
+   "critical": "Kritické",
+   "high": "Vysoké",
+   "medium": "Střední",
+   "low": "Nízké",
+   "info": "Info",
+   "pass": "Vyhovuje"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Přidejte: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Začněte s: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Ochrana proti clickjackingu",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Chybí Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Zastaralý TLS 1.0/1.1",
+   "Vypněte TLS 1.0 a 1.1"
+  ],
+  "tls-redir": [
+   "Přesměrování HTTP → HTTPS",
+   "Trvale (301) přesměrujte veškerý provoz HTTP na HTTPS"
+  ],
+  "mail-spf": [
+   "Záznam SPF",
+   "Zveřejněte: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Záznam DMARC",
+   "Zveřejněte: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Smíšený obsah (mixed content)",
+   "Používejte https:// nebo relativní URL"
+  ],
+  "sri": [
+   "Externí skripty bez Subresource Integrity",
+   "Přidejte: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Zveřejněte: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "Formulář POST bez tokenu CSRF",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS záznam CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Odhalený citlivý soubor: {0}",
+  "Odstraňte jej z kořene webu a vyměňte tajné údaje, které obsahoval."
+ ],
+ "secret": [
+  "{0} ve veřejném kódu",
+  "Klíč ihned zneplatněte a volání provádějte na serveru."
+ ],
+ "js": [
+  "Zastaralá knihovna: {0}",
+  "Aktualizujte na podporovanou verzi."
+ ],
+ "cookie": [
+  "Příznaky cookie „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

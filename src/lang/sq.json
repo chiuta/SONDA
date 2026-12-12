@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Raporti SONDA",
+  "title": "Raporti i sigurisë",
+  "score": "Pikët",
+  "risk": "Rreziku",
+  "fix": "Rregullimi",
+  "pages": "Faqet",
+  "ok": "NË RREGULL",
+  "sev": {
+   "critical": "Kritike",
+   "high": "I lartë",
+   "medium": "Mesatar",
+   "low": "I ulët",
+   "info": "Info",
+   "pass": "Kaloi"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Shtoni: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Filloni me: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Mbrojtje nga clickjacking",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Mungon Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "TLS 1.0/1.1 i vjetruar",
+   "Çaktivizoni TLS 1.0 dhe 1.1"
+  ],
+  "tls-redir": [
+   "Ridrejtimi HTTP → HTTPS",
+   "Ridrejtoni përgjithmonë (301) të gjithë trafikun HTTP në HTTPS"
+  ],
+  "mail-spf": [
+   "Regjistrimi SPF",
+   "Publikoni: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Regjistrimi DMARC",
+   "Publikoni: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Përmbajtje e përzier (mixed content)",
+   "Përdorni https:// ose URL relative"
+  ],
+  "sri": [
+   "Skriptet e jashtme pa Subresource Integrity",
+   "Shtoni: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Publikoni: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "Formular POST pa token CSRF",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "Regjistrimi DNS CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Skedar i ndjeshëm i ekspozuar: {0}",
+  "Hiqeni nga rrënja e uebit dhe ndryshoni sekretet që përmbante."
+ ],
+ "secret": [
+  "{0} në kod publik",
+  "Revokoni çelësin menjëherë dhe kryeni thirrjet nga serveri."
+ ],
+ "js": [
+  "Bibliotekë e vjetruar: {0}",
+  "Përditësoni në një version të mbështetur."
+ ],
+ "cookie": [
+  "Flamujt e cookie «{0}»",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

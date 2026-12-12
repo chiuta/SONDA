@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "SONDA զեկույց",
+  "title": "Անվտանգության զեկույց",
+  "score": "Միավոր",
+  "risk": "Ռիսկ",
+  "fix": "Շտկում",
+  "pages": "Էջեր",
+  "ok": "ԼԱՎ",
+  "sev": {
+   "critical": "Կրիտիկական",
+   "high": "Բարձր",
+   "medium": "Միջին",
+   "low": "Ցածր",
+   "info": "Տեղեկ.",
+   "pass": "Անցել է"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Ավելացրեք: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Սկսեք: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Clickjacking-ից պաշտպանություն",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Referrer-Policy բացակայում է",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Հնացած TLS 1.0/1.1",
+   "Անջատեք TLS 1.0 և 1.1"
+  ],
+  "tls-redir": [
+   "HTTP → HTTPS վերահղում",
+   "Մշտապես (301) վերահղեք ամբողջ HTTP երթևեկությունը HTTPS-ի"
+  ],
+  "mail-spf": [
+   "SPF գրառում",
+   "Հրապարակեք: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC գրառում",
+   "Հրապարակեք: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Խառը բովանդակություն (mixed content)",
+   "Օգտագործեք https:// կամ հարաբերական URL-ներ"
+  ],
+  "sri": [
+   "Արտաքին սկրիպտներ առանց Subresource Integrity",
+   "Ավելացրեք: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Հրապարակեք: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST ձև առանց CSRF թոքենի",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS CAA գրառում",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Բացահայտված զգայուն ֆայլ՝ {0}",
+  "Հեռացրեք այն կայքի արմատից և փոխեք դրանում պարունակվող գաղտնիքները։"
+ ],
+ "secret": [
+  "{0} հանրային կոդում",
+  "Անմիջապես չեղարկեք բանալին և կանչերը կատարեք սերվերից։"
+ ],
+ "js": [
+  "Հնացած գրադարան՝ {0}",
+  "Թարմացրեք աջակցվող տարբերակի։"
+ ],
+ "cookie": [
+  "«{0}» cookie-ի դրոշակներ",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

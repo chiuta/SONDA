@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Извештај SONDA",
+  "title": "Безбедносен извештај",
+  "score": "Резултат",
+  "risk": "Ризик",
+  "fix": "Поправка",
+  "pages": "Страници",
+  "ok": "ОК",
+  "sev": {
+   "critical": "Критично",
+   "high": "Високо",
+   "medium": "Средно",
+   "low": "Ниско",
+   "info": "Инфо",
+   "pass": "Помина"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Додајте: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Почнете со: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Заштита од clickjacking",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Недостасува Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Застарен TLS 1.0/1.1",
+   "Исклучете ги TLS 1.0 и 1.1"
+  ],
+  "tls-redir": [
+   "Пренасочување HTTP → HTTPS",
+   "Трајно (301) пренасочете го целиот HTTP сообраќај кон HTTPS"
+  ],
+  "mail-spf": [
+   "SPF запис",
+   "Објавете: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC запис",
+   "Објавете: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Мешана содржина (mixed content)",
+   "Користете https:// или релативни URL-а"
+  ],
+  "sri": [
+   "Надворешни скрипти без Subresource Integrity",
+   "Додајте: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Објавете: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST форма без CSRF токен",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS CAA запис",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Изложена чувствителна датотека: {0}",
+  "Отстранете ја од коренот на веб-локацијата и сменете ги тајните што ги содржела."
+ ],
+ "secret": [
+  "{0} во јавен код",
+  "Веднаш одзовете го клучот и извршувајте повици од серверот."
+ ],
+ "js": [
+  "Застарена библиотека: {0}",
+  "Ажурирајте на поддржана верзија."
+ ],
+ "cookie": [
+  "Знамиња на колачето „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Отчет SONDA",
+  "title": "Отчет за сигурност",
+  "score": "Оценка",
+  "risk": "Риск",
+  "fix": "Корекция",
+  "pages": "Страници",
+  "ok": "OK",
+  "sev": {
+   "critical": "Критичен",
+   "high": "Висок",
+   "medium": "Среден",
+   "low": "Нисък",
+   "info": "Инфо",
+   "pass": "Успешно"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Добавете: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Започнете с: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Защита от clickjacking",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Липсва Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Остарял TLS 1.0/1.1",
+   "Изключете TLS 1.0 и 1.1"
+  ],
+  "tls-redir": [
+   "Пренасочване HTTP → HTTPS",
+   "Пренасочете постоянно (301) целия HTTP трафик към HTTPS"
+  ],
+  "mail-spf": [
+   "SPF запис",
+   "Публикувайте: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC запис",
+   "Публикувайте: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Смесено съдържание (mixed content)",
+   "Използвайте https:// или относителни URL"
+  ],
+  "sri": [
+   "Външни скриптове без Subresource Integrity",
+   "Добавете: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Публикувайте: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST форма без CSRF токен",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS запис CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Изложен чувствителен файл: {0}",
+  "Премахнете го от корена на сайта и сменете тайните в него."
+ ],
+ "secret": [
+  "{0} в публичен код",
+  "Отменете ключа веднага и извършвайте извикванията от сървъра."
+ ],
+ "js": [
+  "Остаряла библиотека: {0}",
+  "Обновете до поддържана версия."
+ ],
+ "cookie": [
+  "Флагове на бисквитка „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

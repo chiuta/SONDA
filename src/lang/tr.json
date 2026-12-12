@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "SONDA raporu",
+  "title": "Güvenlik raporu",
+  "score": "Puan",
+  "risk": "Risk",
+  "fix": "Düzeltme",
+  "pages": "Sayfalar",
+  "ok": "TAMAM",
+  "sev": {
+   "critical": "Kritik",
+   "high": "Yüksek",
+   "medium": "Orta",
+   "low": "Düşük",
+   "info": "Bilgi",
+   "pass": "Geçti"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Ekleyin: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Şununla başlayın: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Clickjacking koruması",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Referrer-Policy eksik",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Eski TLS 1.0/1.1",
+   "TLS 1.0 ve 1.1’i devre dışı bırakın"
+  ],
+  "tls-redir": [
+   "HTTP → HTTPS yönlendirmesi",
+   "Tüm HTTP trafiğini kalıcı (301) olarak HTTPS’e yönlendirin"
+  ],
+  "mail-spf": [
+   "SPF kaydı",
+   "Yayınlayın: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC kaydı",
+   "Yayınlayın: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Karışık içerik (mixed content)",
+   "https:// veya göreli URL kullanın"
+  ],
+  "sri": [
+   "Subresource Integrity olmayan harici betikler",
+   "Ekleyin: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Yayınlayın: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "CSRF belirteci olmayan POST formu",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS CAA kaydı",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Hassas dosya açıkta: {0}",
+  "Web kökünden kaldırın ve içindeki gizli bilgileri yenileyin."
+ ],
+ "secret": [
+  "{0} herkese açık kodda",
+  "Anahtarı hemen iptal edin ve çağrıları sunucu tarafında yapın."
+ ],
+ "js": [
+  "Eski kütüphane: {0}",
+  "Desteklenen bir sürüme güncelleyin."
+ ],
+ "cookie": [
+  "“{0}” çerez bayrakları",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

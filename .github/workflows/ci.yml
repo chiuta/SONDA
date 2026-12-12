@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node --version
+      - run: npm test
+      - name: Documentația generată este la zi
+        run: node scripts/build-docs.js && git diff --exit-code -- docs

@@ -1,0 +1,301 @@
+{
+ "ui": {
+  "report": "SONDA jelentés",
+  "title": "Biztonsági jelentés",
+  "score": "Pontszám",
+  "risk": "Kockázat",
+  "fix": "Javítás",
+  "pages": "Oldalak",
+  "ok": "rendben",
+  "sev": {
+   "critical": "Kritikus",
+   "high": "Magas",
+   "medium": "Közepes",
+   "low": "Alacsony",
+   "info": "Infó",
+   "pass": "Rendben"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Adja hozzá: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Kezdje ezzel: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Clickjacking elleni védelem",
+   "X-Frame-Options: DENY (vagy CSP frame-ancestors 'self')."
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Hiányzó Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Elavult TLS 1.0/1.1",
+   "Tiltsa le a TLS 1.0 és 1.1 verziót."
+  ],
+  "tls-redir": [
+   "HTTP → HTTPS átirányítás",
+   "Irányítson át minden HTTP-forgalmat (301) HTTPS-re."
+  ],
+  "mail-spf": [
+   "SPF rekord",
+   "Tegye közzé: v=spf1 include:<szolgáltató> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC rekord",
+   "_dmarc TXT: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Vegyes tartalom (mixed content)",
+   "Használjon https:// vagy relatív URL-eket."
+  ],
+  "sri": [
+   "Külső szkriptek Subresource Integrity nélkül",
+   "Adja hozzá: integrity=\"sha384-…\" crossorigin=\"anonymous\"."
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Tegye közzé a /.well-known/security.txt fájlt (RFC 9116)."
+  ],
+  "form-csrf": [
+   "POST űrlap CSRF-token nélkül",
+   "Adjon hozzá munkamenetenkénti CSRF-tokent és SameSite=Lax/Strict sütit."
+  ],
+  "dns-caa": [
+   "DNS CAA rekord",
+   "CAA: 0 issue \"letsencrypt.org\" (vagy az Ön CA-ja)."
+  ],
+  "hdr-pp": [
+   "Hiányzik a Permissions-Policy",
+   "Tiltsa le a nem használt API-kat: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+  ],
+  "hdr-server": [
+   "A szerververzió kiszivárog",
+   "Rejtse el a verziót (server_tokens off; ServerTokens Prod)."
+  ],
+  "hdr-xpb": [
+   "Az X-Powered-By elárulja a technológiát",
+   "Távolítsa el a fejlécet."
+  ],
+  "hdr-cors": [
+   "Megengedő CORS hitelesítő adatokkal",
+   "Használjon explicit origineket; a *-ot soha ne kombinálja hitelesítő adatokkal."
+  ],
+  "tls-none": [
+   "Az oldal HTTP-n érhető el (TLS nélkül)",
+   "Kapcsolja be a HTTPS-t, és irányítson át minden forgalmat."
+  ],
+  "tls-chain": [
+   "Tanúsítványlánc",
+   "Telepítsen érvényes tanúsítványt a teljes köztes lánccal."
+  ],
+  "tls-exp": [
+   "Tanúsítvány lejárata",
+   "Újítsa meg és automatizálja (certbot/ACME)."
+  ],
+  "tls-host": [
+   "A tanúsítvány neve nem egyezik a domainnel",
+   ""
+  ],
+  "tls-proto": [
+   "Egyeztetett TLS-protokoll",
+   "Csak a TLS 1.2 és 1.3 engedélyezett."
+  ],
+  "mail-dkim": [
+   "DKIM",
+   "Kapcsolja be a DKIM-aláírást a levelezési szolgáltatónál."
+  ],
+  "mail-mtasts": [
+   "Az MTA-STS nincs beállítva",
+   ""
+  ],
+  "secret-none": [
+   "Nem szivárgott ki ismert API-kulcs",
+   ""
+  ],
+  "exp-clean": [
+   "Az ellenőrzött listából egyetlen érzékeny útvonal sem érhető el",
+   ""
+  ],
+  "form-pwd-http": [
+   "A jelszóűrlap HTTP-n keresztül kerül elküldésre",
+   "Az oldalt és az űrlap célját csak HTTPS-en szolgálja ki."
+  ],
+  "act-cors": [
+   "A CORS bármely Origint visszatükrözi",
+   "Használjon engedélyezett origin-listát."
+  ],
+  "act-clean": [
+   "Az aktív tesztek nem találtak problémát",
+   ""
+  ],
+  "gql-introspection": [
+   "A GraphQL introspekció be van kapcsolva",
+   "Éles környezetben tiltsa le az introspekciót."
+  ],
+  "hdr-csp-gaps": [
+   "A CSP hézagos",
+   "Adja hozzá: object-src 'none'; base-uri 'self'; távolítsa el az általános forrásokat."
+  ],
+  "hdr-csp-ro": [
+   "A CSP csak Report-Only módban van (nem blokkol semmit)",
+   "Az ellenőrzés után váltson Content-Security-Policy-ra."
+  ],
+  "cache-cookie": [
+   "A Set-Cookie-t tartalmazó oldal megosztott gyorsítótárba kerülhet",
+   "Cache-Control: private, no-store a munkamenet-válaszokhoz."
+  ],
+  "cache-none": [
+   "Set-Cookie válasz Cache-Control nélkül",
+   "Állítsa be kifejezetten a Cache-Control-t (private/no-store a hitelesített oldalakhoz)."
+  ],
+  "sectxt-exp": [
+   "A security.txt lejárt vagy nincs Expires mezője",
+   "Frissítse az Expires mezőt (RFC 9116)."
+  ],
+  "http-redirect": [
+   "A HTTP átirányít HTTPS-re",
+   ""
+  ],
+  "http-no-redirect": [
+   "A HTTP-változat nem irányít át HTTPS-re",
+   "301-es átirányítás HTTP-ről HTTPS-re, valamint HSTS."
+  ],
+  "html-comment-leak": [
+   "HTML-megjegyzések érzékeny információval",
+   "Távolítsa el a megjegyzéseket az éles buildből."
+  ],
+  "sourcemap-exposed": [
+   "Nyilvános JavaScript source map-ek",
+   "Ne tegye közzé a .map fájlokat élesben, vagy korlátozza a hozzáférést."
+  ],
+  "dns-dangling": [
+   "Függő CNAME (aldomain-átvétel kockázata)",
+   "Törölje a CNAME-et, ha az erőforrás nem használt, vagy hozza létre újra a szolgáltatónál."
+  ],
+  "dns-dangling-ok": [
+   "Nincs függő CNAME ismert szolgáltatókhoz",
+   ""
+  ],
+  "robots-leak": [
+   "A robots.txt érzékeny útvonalakat árul el",
+   "Az útvonalakat hitelesítéssel védje, ne elrejtéssel."
+  ],
+  "redir-chain": [
+   "Hosszú átirányítási lánc",
+   ""
+  ],
+  "redir-downgrade": [
+   "Átirányítás HTTPS-ről HTTP-re",
+   "Tartsa meg a HTTPS-t a teljes láncon."
+  ],
+  "act-hostinj": [
+   "Az X-Forwarded-Host visszatükröződik a hivatkozásokban/átirányításokban",
+   "Ne építsen URL-eket kliensfejlécekből; állítson be kanonikus hostot."
+  ],
+  "act-options": [
+   "Kockázatos HTTP-metódusok hirdetve",
+   "Csak a szükséges metódusokat engedélyezze (GET, POST, HEAD)."
+  ],
+  "render-thirdparty": [
+   "Betöltéskor harmadik felek domainjei is elérésre kerülnek",
+   "Saját tárhelyen szolgálja ki az erőforrásokat, vagy hagyja el a felesleges követőket."
+  ],
+  "render-api": [
+   "Az oldal API-végpontokat hív",
+   "Vegye fel őket a biztonsági leltárba és az aktív tesztekbe."
+  ],
+  "render-blocked": [
+   "Oldalak privát/belső címeket próbálnak elérni",
+   ""
+  ],
+  "render-console": [
+   "JavaScript konzolhibák",
+   ""
+  ],
+  "render-info": [
+   "JavaScripttel renderelt oldalak",
+   ""
+  ],
+  "hdr-coop": [
+   "Hiányzik a Cross-Origin-Opener-Policy",
+   "Cross-Origin-Opener-Policy: same-origin (előbb ellenőrizze a felugró ablakos bejelentkezéseket)."
+  ],
+  "hdr-corp": [
+   "Hiányzik a Cross-Origin-Resource-Policy",
+   "Cross-Origin-Resource-Policy: same-site (vagy same-origin) azokra az erőforrásokra, amelyeket harmadik fél nem ágyazhat be."
+  ],
+  "hdr-hsts-preload": [
+   "A HSTS nem felel meg a preload-listás követelményeknek",
+   "max-age>=31536000; includeSubDomains; preload — majd jelentkezés a hstspreload.org-on (csak ha MINDEN aldomain HTTPS-t használ)."
+  ],
+  "hdr-deprecated": [
+   "Elavult fejlécek",
+   "Távolítsa el ezeket a fejléceket."
+  ],
+  "hdr-tech": [
+   "A fejlécek elárulják a technológiát/verziót",
+   "Távolítsa el a fejléceket a webszerverben/alkalmazásban."
+  ],
+  "hdr-csp-nonce-reuse": [
+   "A CSP nonce kérésenként azonos (statikus)",
+   "Minden HTML-válaszhoz generáljon új kriptográfiai nonce-ot (>=128 bit); soha ne gyorsítótárazza."
+  ],
+  "tp-dead-domain": [
+   "Nem feloldható domainről betöltött erőforrás",
+   "Távolítsa el a hivatkozást, vagy költöztesse az erőforrást saját domainre."
+  ],
+  "tp-cert-expired": [
+   "Lejárt tanúsítvány a külső gazdán",
+   "Vegye fel a kapcsolatot a szolgáltatóval, vagy cserélje le az erőforrást."
+  ],
+  "tp-cert-soon": [
+   "A külső gazda tanúsítványa hamarosan lejár",
+   "Figyelje, vagy cserélje le a függőséget."
+  ],
+  "tp-ok": [
+   "Külső erőforrások ellenőrizve: a domainek léteznek, a tanúsítványok érvényesek",
+   ""
+  ],
+  "render-ws-insecure": [
+   "Titkosítatlan WebSocket (ws://) HTTPS-oldalon",
+   "Használjon wss://-t."
+  ],
+  "render-ws": [
+   "Az oldal által megpróbált WebSocket-végpontok",
+   "Vegye fel őket a biztonsági leltárba: hitelesítés a kézfogásnál, Origin-ellenőrzés, sebességkorlátozás. (A szkenner soha nem csatlakozik WebSocketekhez.)"
+  ],
+  "render-3p-cookies": [
+   "Betöltéskor beállított harmadik féltől származó sütik",
+   "Távolítsa el a követőket, vagy kérjen hozzájárulást betöltés előtt."
+  ],
+  "render-cookie-insecure": [
+   "Saját sütik Secure nélkül HTTPS-oldalon",
+   "Adja hozzá a Secure attribútumot."
+  ]
+ },
+ "exp": [
+  "Kitett érzékeny fájl: {0}",
+  "Távolítsa el a webgyökérből, és cserélje a benne lévő titkokat."
+ ],
+ "secret": [
+  "{0} nyilvános kódban",
+  "Azonnal vonja vissza a kulcsot, és hívja szerver oldalról."
+ ],
+ "js": [
+  "Elavult könyvtár: {0}",
+  "Frissítsen támogatott verzióra."
+ ],
+ "cookie": [
+  "„{0}” süti beállításai",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

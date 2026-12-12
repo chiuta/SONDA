@@ -1,0 +1,301 @@
+{
+ "ui": {
+  "report": "SONDA-Bericht",
+  "title": "Sicherheitsbericht",
+  "score": "Punktzahl",
+  "risk": "Risiko",
+  "fix": "Behebung",
+  "pages": "Seiten",
+  "ok": "OK",
+  "sev": {
+   "critical": "Kritisch",
+   "high": "Hoch",
+   "medium": "Mittel",
+   "low": "Niedrig",
+   "info": "Info",
+   "pass": "Bestanden"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Hinzufügen: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Beginnen Sie mit: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Clickjacking-Schutz",
+   "X-Frame-Options: DENY (oder CSP frame-ancestors 'self')."
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Referrer-Policy fehlt",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Veraltetes TLS 1.0/1.1",
+   "TLS 1.0 und 1.1 deaktivieren."
+  ],
+  "tls-redir": [
+   "HTTP → HTTPS-Weiterleitung",
+   "Gesamten HTTP-Verkehr dauerhaft (301) auf HTTPS umleiten."
+  ],
+  "mail-spf": [
+   "SPF-Eintrag",
+   "Veröffentlichen: v=spf1 include:<Anbieter> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC-Eintrag",
+   "_dmarc TXT: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Gemischte Inhalte (Mixed Content)",
+   "https:// oder relative URLs verwenden."
+  ],
+  "sri": [
+   "Externe Skripte ohne Subresource Integrity",
+   "Hinzufügen: integrity=\"sha384-…\" crossorigin=\"anonymous\"."
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "/.well-known/security.txt veröffentlichen (RFC 9116)."
+  ],
+  "form-csrf": [
+   "POST-Formular ohne CSRF-Token",
+   "CSRF-Token pro Sitzung und SameSite=Lax/Strict-Cookie hinzufügen."
+  ],
+  "dns-caa": [
+   "DNS-CAA-Eintrag",
+   "CAA: 0 issue \"letsencrypt.org\" (oder Ihre CA)."
+  ],
+  "hdr-pp": [
+   "Permissions-Policy fehlt",
+   "Ungenutzte APIs deaktivieren: Permissions-Policy: camera=(), microphone=(), geolocation=()"
+  ],
+  "hdr-server": [
+   "Server-Version wird offengelegt",
+   "Version verbergen (server_tokens off; ServerTokens Prod)."
+  ],
+  "hdr-xpb": [
+   "X-Powered-By verrät die Technologie",
+   "Header entfernen."
+  ],
+  "hdr-cors": [
+   "Zu offenes CORS mit Credentials",
+   "Explizite Origins verwenden; * nie mit Credentials kombinieren."
+  ],
+  "tls-none": [
+   "Website wird über HTTP ausgeliefert (kein TLS)",
+   "HTTPS aktivieren und den gesamten Verkehr umleiten."
+  ],
+  "tls-chain": [
+   "Zertifikatskette",
+   "Gültiges Zertifikat mit vollständiger Zwischenzertifikatskette installieren."
+  ],
+  "tls-exp": [
+   "Zertifikatsablauf",
+   "Erneuern und automatisieren (certbot/ACME)."
+  ],
+  "tls-host": [
+   "Zertifikatsname passt nicht zur Domain",
+   ""
+  ],
+  "tls-proto": [
+   "Ausgehandeltes TLS-Protokoll",
+   "Nur TLS 1.2 und 1.3 erlauben."
+  ],
+  "mail-dkim": [
+   "DKIM",
+   "DKIM-Signierung beim Mail-Anbieter aktivieren."
+  ],
+  "mail-mtasts": [
+   "MTA-STS nicht konfiguriert",
+   ""
+  ],
+  "secret-none": [
+   "Kein bekannter API-Schlüssel offengelegt",
+   ""
+  ],
+  "exp-clean": [
+   "Kein sensibler Pfad aus der geprüften Liste erreichbar",
+   ""
+  ],
+  "form-pwd-http": [
+   "Passwortformular wird über HTTP gesendet",
+   "Seite und Formularziel nur über HTTPS ausliefern."
+  ],
+  "act-cors": [
+   "CORS spiegelt beliebige Origin",
+   "Eine Allowlist von Origins verwenden."
+  ],
+  "act-clean": [
+   "Aktive Tests fanden keine Probleme",
+   ""
+  ],
+  "gql-introspection": [
+   "GraphQL-Introspection aktiviert",
+   "Introspection in Produktion deaktivieren."
+  ],
+  "hdr-csp-gaps": [
+   "CSP hat Lücken",
+   "object-src 'none'; base-uri 'self' hinzufügen; generische Quellen entfernen."
+  ],
+  "hdr-csp-ro": [
+   "CSP nur im Report-Only-Modus (blockiert nichts)",
+   "Nach der Validierung auf Content-Security-Policy umstellen."
+  ],
+  "cache-cookie": [
+   "Seite mit Set-Cookie kann in einem gemeinsamen Cache gespeichert werden",
+   "Cache-Control: private, no-store für Sitzungsantworten."
+  ],
+  "cache-none": [
+   "Set-Cookie-Antwort ohne Cache-Control",
+   "Cache-Control explizit setzen (private/no-store für authentifizierte Seiten)."
+  ],
+  "sectxt-exp": [
+   "security.txt abgelaufen oder ohne Expires",
+   "Das Feld Expires aktualisieren (RFC 9116)."
+  ],
+  "http-redirect": [
+   "HTTP leitet auf HTTPS um",
+   ""
+  ],
+  "http-no-redirect": [
+   "Die HTTP-Version leitet nicht auf HTTPS um",
+   "301-Weiterleitung von HTTP auf HTTPS plus HSTS."
+  ],
+  "html-comment-leak": [
+   "HTML-Kommentare mit sensiblen Informationen",
+   "Kommentare im Produktions-Build entfernen."
+  ],
+  "sourcemap-exposed": [
+   "Öffentliche JavaScript-Source-Maps",
+   ".map-Dateien nicht in Produktion veröffentlichen oder den Zugriff beschränken."
+  ],
+  "dns-dangling": [
+   "Hängender CNAME (Risiko der Subdomain-Übernahme)",
+   "CNAME löschen, wenn die Ressource nicht genutzt wird, oder die Ressource beim Anbieter neu anlegen."
+  ],
+  "dns-dangling-ok": [
+   "Kein hängender CNAME zu bekannten Anbietern",
+   ""
+  ],
+  "robots-leak": [
+   "robots.txt verrät sensible Pfade",
+   "Pfade durch Authentifizierung schützen, nicht durch Verschleierung."
+  ],
+  "redir-chain": [
+   "Lange Weiterleitungskette",
+   ""
+  ],
+  "redir-downgrade": [
+   "Weiterleitung von HTTPS auf HTTP",
+   "HTTPS entlang der gesamten Kette beibehalten."
+  ],
+  "act-hostinj": [
+   "X-Forwarded-Host wird in Links/Weiterleitungen gespiegelt",
+   "URLs nicht aus Client-Headern bilden; einen kanonischen Host konfigurieren."
+  ],
+  "act-options": [
+   "Riskante HTTP-Methoden angekündigt",
+   "Nur benötigte Methoden erlauben (GET, POST, HEAD)."
+  ],
+  "render-thirdparty": [
+   "Beim Laden werden Drittanbieter-Domains kontaktiert",
+   "Ressourcen selbst hosten oder unnötige Tracker entfernen."
+  ],
+  "render-api": [
+   "API-Endpunkte werden von der Seite aufgerufen",
+   "In das Sicherheitsinventar und die aktiven Tests aufnehmen."
+  ],
+  "render-blocked": [
+   "Seiten versuchen, private/interne Adressen zu erreichen",
+   ""
+  ],
+  "render-console": [
+   "JavaScript-Konsolenfehler",
+   ""
+  ],
+  "render-info": [
+   "Seiten mit JavaScript gerendert",
+   ""
+  ],
+  "hdr-coop": [
+   "Cross-Origin-Opener-Policy fehlt",
+   "Cross-Origin-Opener-Policy: same-origin (zuvor Popup-Anmeldungen prüfen)."
+  ],
+  "hdr-corp": [
+   "Cross-Origin-Resource-Policy fehlt",
+   "Cross-Origin-Resource-Policy: same-site (oder same-origin) für Ressourcen, die Dritte nicht einbetten dürfen."
+  ],
+  "hdr-hsts-preload": [
+   "HSTS erfüllt die Preload-Anforderungen nicht",
+   "max-age>=31536000; includeSubDomains; preload — dann auf hstspreload.org anmelden (nur wenn ALLE Subdomains HTTPS nutzen)."
+  ],
+  "hdr-deprecated": [
+   "Veraltete Header",
+   "Diese Header entfernen."
+  ],
+  "hdr-tech": [
+   "Header verraten Technologie/Version",
+   "Header im Webserver/in der Anwendung entfernen."
+  ],
+  "hdr-csp-nonce-reuse": [
+   "CSP-Nonce ist bei jeder Anfrage identisch (statisch)",
+   "Für jede HTML-Antwort einen neuen kryptografischen Nonce (>=128 Bit) erzeugen; nie cachen."
+  ],
+  "tp-dead-domain": [
+   "Ressource wird von einer nicht auflösbaren Domain geladen",
+   "Verweis entfernen oder die Ressource auf eine eigene Domain verlegen."
+  ],
+  "tp-cert-expired": [
+   "Abgelaufenes Zertifikat beim Drittanbieter-Host",
+   "Anbieter kontaktieren oder die Ressource ersetzen."
+  ],
+  "tp-cert-soon": [
+   "Zertifikat des Drittanbieter-Hosts läuft bald ab",
+   "Überwachen oder die Abhängigkeit ersetzen."
+  ],
+  "tp-ok": [
+   "Drittanbieter-Ressourcen geprüft: Domains vorhanden, Zertifikate gültig",
+   ""
+  ],
+  "render-ws-insecure": [
+   "Unverschlüsseltes WebSocket (ws://) auf einer HTTPS-Seite",
+   "wss:// verwenden."
+  ],
+  "render-ws": [
+   "WebSocket-Endpunkte, die die Seite aufzurufen versucht",
+   "In das Sicherheitsinventar aufnehmen: Authentifizierung beim Handshake, Origin-Prüfung, Ratenbegrenzung. (Der Scanner verbindet sich nie mit WebSockets.)"
+  ],
+  "render-3p-cookies": [
+   "Beim Laden gesetzte Drittanbieter-Cookies",
+   "Tracker entfernen oder vor dem Laden eine Einwilligung einholen."
+  ],
+  "render-cookie-insecure": [
+   "Eigene Cookies ohne Secure auf einer HTTPS-Seite",
+   "Das Attribut Secure hinzufügen."
+  ]
+ },
+ "exp": [
+  "Sensible Datei offengelegt: {0}",
+  "Aus dem Web-Root entfernen und enthaltene Geheimnisse rotieren."
+ ],
+ "secret": [
+  "{0} im öffentlichen Code",
+  "Schlüssel sofort widerrufen und Aufrufe serverseitig ausführen."
+ ],
+ "js": [
+  "Veraltete Bibliothek: {0}",
+  "Auf eine unterstützte Version aktualisieren."
+ ],
+ "cookie": [
+  "Cookie „{0}“: Flags",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

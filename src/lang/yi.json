@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "report": "SONDA באַריכט",
+  "title": "זיכערהייט־באַריכט",
+  "score": "פּונקט",
+  "risk": "ריזיקע",
+  "fix": "פֿאַרריכטונג",
+  "pages": "בלעטער",
+  "ok": "אָוקיי",
+  "sev": {
+   "critical": "קריטיש",
+   "high": "הויך",
+   "medium": "מיטל",
+   "low": "נידעריק",
+   "info": "אינפֿאָ",
+   "pass": "אדורך"
+  },
+  "dir": "rtl"
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "לייגט צו: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "הייבט אָן מיט: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "שוץ קעגן clickjacking",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Referrer-Policy פֿעלט",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "אַלט TLS 1.0/1.1",
+   "דעאַקטיוויזירט TLS 1.0 און 1.1"
+  ],
+  "tls-redir": [
+   "HTTP → HTTPS אײַנשטעלן",
+   "פּערמאַנענט (301) פֿאַרווייזט אַלע HTTP טראַפֿיק צו HTTPS"
+  ],
+  "mail-spf": [
+   "SPF רעקאָרד",
+   "פֿאַרעפֿנטלעכט: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC רעקאָרד",
+   "פֿאַרעפֿנטלעכט: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "געמישטער אינהאַלט (mixed content)",
+   "ניצט https:// אָדער רעלאַטיווע URLs"
+  ],
+  "sri": [
+   "אויסערלעכע סקריפּטן אָן Subresource Integrity",
+   "לייגט צו: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "פֿאַרעפֿנטלעכט: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST פֿאָרעם אָן CSRF טאָקען",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS CAA רעקאָרד",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "אויפֿגעדעקטע סענסיטיווע טעקע: {0}",
+  "באַזייטיגט עס פֿון דער וועב־וואָרצל און ענדערט די סודות."
+ ],
+ "secret": [
+  "{0} אין עפֿנטלעכן קאָוד",
+  "צוריקרופֿט דעם שליסל גלייך און מאַכט די רופֿן פֿון סערווער."
+ ],
+ "js": [
+  "אַלטע ביבליאָטעק: {0}",
+  "דערהײַנטיקט צו אַן אונטערגעשטיצטער ווערסיע."
+ ],
+ "cookie": [
+  "פֿאַן פֿון קוקי „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

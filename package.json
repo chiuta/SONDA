@@ -1,0 +1,18 @@
+{
+  "name": "sonda",
+  "version": "0.10.0",
+  "description": "SONDA — platformă clean-room de evaluare și depanare a securității site-urilor (Node.js, fără dependențe)",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Alexio <alexio@trom.tf>",
+  "engines": { "node": ">=24" },
+  "bin": { "sonda": "src/cli.js" },
+  "scripts": {
+    "docs": "node scripts/build-docs.js",
+    "start": "node src/server.js",
+    "scan": "node src/cli.js",
+    "loadtest": "node scripts/loadtest.js 40 3 0",
+    "test": "node --test --test-force-exit \"test/*.test.js\""
+  },
+  "dependencies": {}
+}

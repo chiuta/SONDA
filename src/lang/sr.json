@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "SONDA извештај",
+  "title": "Безбедносни извештај",
+  "score": "Оцена",
+  "risk": "Ризик",
+  "fix": "Исправка",
+  "pages": "Странице",
+  "ok": "У реду",
+  "sev": {
+   "critical": "Критично",
+   "high": "Високо",
+   "medium": "Средње",
+   "low": "Ниско",
+   "info": "Инфо",
+   "pass": "Прошло"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Додајте: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Почните са: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Заштита од clickjacking-а",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Недостаје Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Застарели TLS 1.0/1.1",
+   "Искључите TLS 1.0 и 1.1"
+  ],
+  "tls-redir": [
+   "Преусмеравање HTTP → HTTPS",
+   "Трајно (301) преусмерите сав HTTP саобраћај на HTTPS"
+  ],
+  "mail-spf": [
+   "SPF запис",
+   "Објавите: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC запис",
+   "Објавите: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Мешани садржај (mixed content)",
+   "Користите https:// или релативне URL-ове"
+  ],
+  "sri": [
+   "Спољни скрипти без Subresource Integrity",
+   "Додајте: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Објавите: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST форма без CSRF токена",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS CAA запис",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Изложена осетљива датотека: {0}",
+  "Уклоните је из корена сајта и промените тајне које је садржала."
+ ],
+ "secret": [
+  "{0} у јавном коду",
+  "Одмах опозовите кључ и позиве вршите са сервера."
+ ],
+ "js": [
+  "Застарела библиотека: {0}",
+  "Ажурирајте на подржану верзију."
+ ],
+ "cookie": [
+  "Заставице колачића „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

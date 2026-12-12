@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Отчёт SONDA",
+  "title": "Отчёт о безопасности",
+  "score": "Оценка",
+  "risk": "Риск",
+  "fix": "Исправление",
+  "pages": "Страницы",
+  "ok": "OK",
+  "sev": {
+   "critical": "Критический",
+   "high": "Высокий",
+   "medium": "Средний",
+   "low": "Низкий",
+   "info": "Инфо",
+   "pass": "Пройдено"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Добавьте: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Начните с: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Защита от clickjacking",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Отсутствует Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Устаревший TLS 1.0/1.1",
+   "Отключите TLS 1.0 и 1.1"
+  ],
+  "tls-redir": [
+   "Перенаправление HTTP → HTTPS",
+   "Постоянно (301) перенаправляйте весь HTTP-трафик на HTTPS"
+  ],
+  "mail-spf": [
+   "Запись SPF",
+   "Опубликуйте: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Запись DMARC",
+   "Опубликуйте: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Смешанное содержимое (mixed content)",
+   "Используйте https:// или относительные URL"
+  ],
+  "sri": [
+   "Внешние скрипты без Subresource Integrity",
+   "Добавьте: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Опубликуйте: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST-форма без токена CSRF",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS-запись CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Открыт чувствительный файл: {0}",
+  "Удалите его из корня сайта и смените содержавшиеся в нём секреты."
+ ],
+ "secret": [
+  "{0} в открытом коде",
+  "Немедленно отзовите ключ и выполняйте вызовы на сервере."
+ ],
+ "js": [
+  "Устаревшая библиотека: {0}",
+  "Обновите до поддерживаемой версии."
+ ],
+ "cookie": [
+  "Флаги cookie «{0}»",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

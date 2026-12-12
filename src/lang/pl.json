@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Raport SONDA",
+  "title": "Raport bezpieczeństwa",
+  "score": "Wynik",
+  "risk": "Ryzyko",
+  "fix": "Naprawa",
+  "pages": "Strony",
+  "ok": "OK",
+  "sev": {
+   "critical": "Krytyczny",
+   "high": "Wysoki",
+   "medium": "Średni",
+   "low": "Niski",
+   "info": "Info",
+   "pass": "Zaliczone"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Dodaj: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Zacznij od: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Ochrona przed clickjackingiem",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Brak Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Przestarzały TLS 1.0/1.1",
+   "Wyłącz TLS 1.0 i 1.1"
+  ],
+  "tls-redir": [
+   "Przekierowanie HTTP → HTTPS",
+   "Na stałe (301) przekieruj cały ruch HTTP na HTTPS"
+  ],
+  "mail-spf": [
+   "Rekord SPF",
+   "Opublikuj: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Rekord DMARC",
+   "Opublikuj: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Zawartość mieszana (mixed content)",
+   "Używaj https:// lub względnych adresów URL"
+  ],
+  "sri": [
+   "Zewnętrzne skrypty bez Subresource Integrity",
+   "Dodaj: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Opublikuj: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "Formularz POST bez tokenu CSRF",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "Rekord DNS CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Ujawniony wrażliwy plik: {0}",
+  "Usuń go z katalogu głównego i zmień zawarte w nim sekrety."
+ ],
+ "secret": [
+  "{0} w publicznym kodzie",
+  "Natychmiast unieważnij klucz i wykonuj wywołania po stronie serwera."
+ ],
+ "js": [
+  "Przestarzała biblioteka: {0}",
+  "Zaktualizuj do wspieranej wersji."
+ ],
+ "cookie": [
+  "Flagi ciasteczka „{0}”",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "SONDA izvještaj",
+  "title": "Sigurnosni izvještaj",
+  "score": "Ocjena",
+  "risk": "Rizik",
+  "fix": "Ispravak",
+  "pages": "Stranice",
+  "ok": "U redu",
+  "sev": {
+   "critical": "Kritično",
+   "high": "Visoko",
+   "medium": "Srednje",
+   "low": "Nisko",
+   "info": "Info",
+   "pass": "Prošlo"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Dodajte: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Počnite s: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Zaštita od clickjackinga",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Nedostaje Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Zastarjeli TLS 1.0/1.1",
+   "Isključite TLS 1.0 i 1.1"
+  ],
+  "tls-redir": [
+   "Preusmjeravanje HTTP → HTTPS",
+   "Trajno (301) preusmjerite sav HTTP promet na HTTPS"
+  ],
+  "mail-spf": [
+   "SPF zapis",
+   "Objavite: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "DMARC zapis",
+   "Objavite: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Miješani sadržaj (mixed content)",
+   "Koristite https:// ili relativne URL-ove"
+  ],
+  "sri": [
+   "Vanjske skripte bez Subresource Integrity",
+   "Dodajte: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Objavite: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST obrazac bez CSRF tokena",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS CAA zapis",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Izložena osjetljiva datoteka: {0}",
+  "Uklonite je iz korijena weba i promijenite tajne koje je sadržavala."
+ ],
+ "secret": [
+  "{0} u javnom kodu",
+  "Odmah opozovite ključ i pozive izvršavajte na poslužitelju."
+ ],
+ "js": [
+  "Zastarjela biblioteka: {0}",
+  "Ažurirajte na podržanu verziju."
+ ],
+ "cookie": [
+  "Zastavice kolačića „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

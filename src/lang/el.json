@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Αναφορά SONDA",
+  "title": "Αναφορά ασφαλείας",
+  "score": "Βαθμός",
+  "risk": "Κίνδυνος",
+  "fix": "Διόρθωση",
+  "pages": "Σελίδες",
+  "ok": "OK",
+  "sev": {
+   "critical": "Κρίσιμο",
+   "high": "Υψηλό",
+   "medium": "Μέτριο",
+   "low": "Χαμηλό",
+   "info": "Πληροφορία",
+   "pass": "Επιτυχία"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Προσθέστε: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Ξεκινήστε με: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Προστασία από clickjacking",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Λείπει το Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Παρωχημένο TLS 1.0/1.1",
+   "Απενεργοποιήστε τα TLS 1.0 και 1.1"
+  ],
+  "tls-redir": [
+   "Ανακατεύθυνση HTTP → HTTPS",
+   "Ανακατευθύνετε μόνιμα (301) όλη την κίνηση HTTP σε HTTPS"
+  ],
+  "mail-spf": [
+   "Εγγραφή SPF",
+   "Δημοσιεύστε: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Εγγραφή DMARC",
+   "Δημοσιεύστε: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Μικτό περιεχόμενο (mixed content)",
+   "Χρησιμοποιήστε https:// ή σχετικά URL"
+  ],
+  "sri": [
+   "Εξωτερικά scripts χωρίς Subresource Integrity",
+   "Προσθέστε: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Δημοσιεύστε: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "Φόρμα POST χωρίς διακριτικό CSRF",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "Εγγραφή DNS CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Εκτεθειμένο ευαίσθητο αρχείο: {0}",
+  "Αφαιρέστε το από τη ρίζα του ιστότοπου και αλλάξτε τα μυστικά που περιείχε."
+ ],
+ "secret": [
+  "{0} σε δημόσιο κώδικα",
+  "Ανακαλέστε αμέσως το κλειδί και κάντε τις κλήσεις από τον διακομιστή."
+ ],
+ "js": [
+  "Παρωχημένη βιβλιοθήκη: {0}",
+  "Ενημερώστε σε υποστηριζόμενη έκδοση."
+ ],
+ "cookie": [
+  "Σημαίες cookie «{0}»",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

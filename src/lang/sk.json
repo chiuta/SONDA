@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Správa SONDA",
+  "title": "Bezpečnostná správa",
+  "score": "Skóre",
+  "risk": "Riziko",
+  "fix": "Oprava",
+  "pages": "Stránky",
+  "ok": "OK",
+  "sev": {
+   "critical": "Kritické",
+   "high": "Vysoké",
+   "medium": "Stredné",
+   "low": "Nízke",
+   "info": "Info",
+   "pass": "Vyhovuje"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Pridajte: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Začnite s: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Ochrana proti clickjackingu",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Chýba Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Zastaraný TLS 1.0/1.1",
+   "Vypnite TLS 1.0 a 1.1"
+  ],
+  "tls-redir": [
+   "Presmerovanie HTTP → HTTPS",
+   "Trvalo (301) presmerujte všetku HTTP prevádzku na HTTPS"
+  ],
+  "mail-spf": [
+   "Záznam SPF",
+   "Zverejnite: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Záznam DMARC",
+   "Zverejnite: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Zmiešaný obsah (mixed content)",
+   "Použite https:// alebo relatívne URL"
+  ],
+  "sri": [
+   "Externé skripty bez Subresource Integrity",
+   "Pridajte: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Zverejnite: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST formulár bez CSRF tokenu",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS záznam CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Odhalený citlivý súbor: {0}",
+  "Odstráňte ho z koreňa webu a vymeňte tajomstvá, ktoré obsahoval."
+ ],
+ "secret": [
+  "{0} vo verejnom kóde",
+  "Kľúč okamžite zrušte a volania presuňte na server."
+ ],
+ "js": [
+  "Zastaraná knižnica: {0}",
+  "Aktualizujte na podporovanú verziu."
+ ],
+ "cookie": [
+  "Príznaky cookie „{0}“",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}

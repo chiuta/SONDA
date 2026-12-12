@@ -1,0 +1,93 @@
+{
+ "ui": {
+  "report": "Звіт SONDA",
+  "title": "Звіт безпеки",
+  "score": "Оцінка",
+  "risk": "Ризик",
+  "fix": "Виправлення",
+  "pages": "Сторінки",
+  "ok": "OK",
+  "sev": {
+   "critical": "Критичний",
+   "high": "Високий",
+   "medium": "Середній",
+   "low": "Низький",
+   "info": "Інфо",
+   "pass": "Пройдено"
+  }
+ },
+ "ids": {
+  "hdr-hsts": [
+   "HSTS (Strict-Transport-Security)",
+   "Додайте: Strict-Transport-Security: max-age=31536000; includeSubDomains"
+  ],
+  "hdr-csp": [
+   "Content-Security-Policy",
+   "Почніть із: Content-Security-Policy: default-src 'self'; object-src 'none'; frame-ancestors 'self'"
+  ],
+  "hdr-xfo": [
+   "Захист від клікджекінгу",
+   "X-Frame-Options: DENY"
+  ],
+  "hdr-xcto": [
+   "X-Content-Type-Options: nosniff",
+   "X-Content-Type-Options: nosniff"
+  ],
+  "hdr-ref": [
+   "Відсутній Referrer-Policy",
+   "Referrer-Policy: strict-origin-when-cross-origin"
+  ],
+  "tls-legacy": [
+   "Застарілий TLS 1.0/1.1",
+   "Вимкніть TLS 1.0 і 1.1"
+  ],
+  "tls-redir": [
+   "Перенаправлення HTTP → HTTPS",
+   "Перенаправляйте весь HTTP-трафік (301) на HTTPS"
+  ],
+  "mail-spf": [
+   "Запис SPF",
+   "Опублікуйте: v=spf1 include:<provider> -all"
+  ],
+  "mail-dmarc": [
+   "Запис DMARC",
+   "Опублікуйте: v=DMARC1; p=quarantine; rua=mailto:..."
+  ],
+  "mixed": [
+   "Змішаний вміст (mixed content)",
+   "Використовуйте https:// або відносні URL"
+  ],
+  "sri": [
+   "Зовнішні скрипти без Subresource Integrity",
+   "Додайте: integrity=\"sha384-…\" crossorigin=\"anonymous\""
+  ],
+  "exp-sectxt": [
+   "security.txt",
+   "Опублікуйте: /.well-known/security.txt (RFC 9116)"
+  ],
+  "form-csrf": [
+   "POST-форма без токена CSRF",
+   "CSRF token + SameSite=Lax/Strict"
+  ],
+  "dns-caa": [
+   "DNS-запис CAA",
+   "CAA: 0 issue \"letsencrypt.org\""
+  ]
+ },
+ "exp": [
+  "Відкритий чутливий файл: {0}",
+  "Видаліть його з корення сайту та змініть секрети, що в ньому були."
+ ],
+ "secret": [
+  "{0} у відкритому коді",
+  "Негайно відкличте ключ і виконуйте виклики на сервері."
+ ],
+ "js": [
+  "Застаріла бібліотека: {0}",
+  "Оновіть до підтримуваної версії."
+ ],
+ "cookie": [
+  "Прапорці cookie «{0}»",
+  "Set-Cookie: ...; Secure; HttpOnly; SameSite=Lax"
+ ]
+}
