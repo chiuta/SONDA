@@ -29,6 +29,16 @@ let base;
 test.before(async () => { await new Promise((r) => vuln.listen(0, '127.0.0.1', r)); base = `http://127.0.0.1:${vuln.address().port}`; });
 test.after(() => { vuln.closeAllConnections(); vuln.close(); });
 
+test('isPrivateIp: IPv4 înglobat în IPv6 (mapat hex, compatibil, NAT64, 6to4) și plaje IPv6 rezervate', () => {
+  for (const ip of ['::ffff:7f00:1', '::ffff:a9fe:a9fe', '0:0:0:0:0:ffff:c0a8:101', '::7f00:1', '64:ff9b::a00:1', '2002:7f00:1::', 'ff02::1', 'fec0::1', '2001:db8::1'])
+    assert.ok(isPrivateIp(ip), ip);
+  for (const ip of ['::ffff:808:808', '64:ff9b::808:808', '2a00:1450:4001:81b::200e']) assert.ok(!isPrivateIp(ip), ip);
+});
+test('safeFetch refuză forma hex a adresei IPv4 mapate ([::ffff:127.0.0.1] devine [::ffff:7f00:1] în URL)', async () => {
+  assert.equal(new URL('http://[::ffff:127.0.0.1]/').hostname, '[::ffff:7f00:1]');
+  await assert.rejects(safeFetch('http://[::ffff:127.0.0.1]:9/'), BlockedTargetError);
+  await assert.rejects(safeFetch('http://[::ffff:169.254.169.254]/latest/meta-data/'), BlockedTargetError);
+});
 test('isPrivateIp', () => {
   for (const ip of ['127.0.0.1', '10.1.2.3', '192.168.0.5', '172.20.0.1', '169.254.169.254', '::1', 'fd00::1', '::ffff:10.0.0.1'])
     assert.ok(isPrivateIp(ip), ip);

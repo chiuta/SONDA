@@ -1,16 +1,16 @@
 import dns from 'node:dns/promises';
 import tls from 'node:tls';
 import { finding as F } from '../finding.js';
-import { assertPublicHost } from '../net.js';
+import { assertPublicHost, guardedLookup } from '../net.js';
 import { registrable } from './email.js';
 
 export const meta = { id: 'thirdparty', name: 'Resurse terțe: domenii inexistente și certificate expirate' };
 
 const MAX_HOSTS = 12;
 
-function certInfo(host, port = 443, timeoutMs = 6000) {
+function certInfo(host, port = 443, timeoutMs = 6000, allowPrivate = false) {
   return new Promise((resolve, reject) => {
-    const s = tls.connect({ host, port, servername: host, rejectUnauthorized: false, timeout: timeoutMs }, () => {
+    const s = tls.connect({ host, port, servername: host, rejectUnauthorized: false, timeout: timeoutMs, lookup: guardedLookup(allowPrivate) }, () => {
       const c = s.getPeerCertificate(); const auth = s.authorized; s.end();
       resolve({ validTo: c?.valid_to ? new Date(c.valid_to) : null, authorized: auth });
     });
@@ -49,7 +49,7 @@ export async function run({ target, page, opts }) {
     if (meta_.https) {
       try {
         if (!opts.certInfo) await assertPublicHost(host, { allowPrivate: opts.allowPrivate });
-        const c = await certOf(host);
+        const c = await certOf(host, 443, 6000, opts.allowPrivate ?? false);
         const days = c.validTo ? Math.floor((c.validTo - Date.now()) / 86400000) : null;
         if (days !== null && days < 0) out.push(F('tp-cert-expired', 'tls', meta_.kind === 'script' ? 'high' : 'medium', `Certificat expirat la gazda terță ${host}`, { evidence: `${host} (expirat de ${-days} zile)`, risk: 'Browserele blochează resursa (funcționalitate pierdută) sau utilizatorii sunt obișnuiți să accepte avertismente.', fix: 'Contactați furnizorul sau înlocuiți resursa.' }));
         else if (days !== null && days < 7) out.push(F('tp-cert-soon', 'tls', 'low', `Certificatul gazdei terțe ${host} expiră în ${days} zile`, { evidence: host, fix: 'Monitorizați sau înlocuiți dependența.' }));

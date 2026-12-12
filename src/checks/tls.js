@@ -1,12 +1,12 @@
 import tls from 'node:tls';
 import { finding as F } from '../finding.js';
-import { safeFetch } from '../net.js';
+import { safeFetch, guardedLookup } from '../net.js';
 
 export const meta = { id: 'tls', name: 'TLS/SSL și redirect HTTPS' };
 
 function connect(host, port, extra = {}) {
   return new Promise((resolve, reject) => {
-    const s = tls.connect({ host, port, servername: host, rejectUnauthorized: false, timeout: 8000, ...extra }, () => resolve(s));
+    const s = tls.connect({ host, port, servername: host, rejectUnauthorized: false, timeout: 8000, ...extra }, () => resolve(s)); // `extra.lookup` = guardedLookup: adresa e validată LA CONECTARE (anti DNS rebinding)
     s.on('error', reject);
     s.on('timeout', () => { s.destroy(); reject(new Error('timeout')); });
   });
@@ -24,7 +24,8 @@ export async function run({ target, opts }) {
   }
 
   let sock;
-  try { sock = await connect(host, port); }
+  const lookup = guardedLookup(opts?.allowPrivate ?? false);
+  try { sock = await connect(host, port, { lookup }); }
   catch (e) { return [F('tls-conn', 'tls', 'high', 'Conexiunea TLS a eșuat', { evidence: e.message })]; }
 
   try {
@@ -62,7 +63,7 @@ export async function run({ target, opts }) {
   // Acceptă servirea TLS 1.0/1.1?
   if (!opts.skipLegacyTls) {
     try {
-      const old = await connect(host, port, { minVersion: 'TLSv1', maxVersion: 'TLSv1.1', ciphers: 'DEFAULT:@SECLEVEL=0' });
+      const old = await connect(host, port, { lookup, minVersion: 'TLSv1', maxVersion: 'TLSv1.1', ciphers: 'DEFAULT:@SECLEVEL=0' });
       const p = old.getProtocol(); old.destroy();
       out.push(F('tls-legacy', 'tls', 'medium', `Serverul acceptă ${p} (depășit)`, {
         risk: 'Protocoale vulnerabile (BEAST, POODLE-TLS) și interzise de PCI-DSS.', fix: 'Dezactivați TLS 1.0 și 1.1.' }));

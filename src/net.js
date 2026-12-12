@@ -14,6 +14,34 @@ const MAX_REDIRECTS = 5;
 const TIMEOUT_MS = 10_000;
 export const UA = 'SONDA-scanner/0.10 (+passive; clean-room)';
 
+/** IPv6 text → 16 octeți (sau null). Acceptă „::” și coada IPv4 punctată. */
+export function ip6Bytes(ip) {
+  let s = String(ip).toLowerCase().replace(/%.*$/, '');
+  if (!net.isIPv6(s)) return null;
+  const v4 = s.match(/^(.*:)(\d+)\.(\d+)\.(\d+)\.(\d+)$/);
+  if (v4) s = `${v4[1]}${((+v4[2] << 8) | +v4[3]).toString(16)}:${((+v4[4] << 8) | +v4[5]).toString(16)}`;
+  const [head, tail] = s.split('::');
+  const h = head ? head.split(':') : []; const t = tail !== undefined ? (tail ? tail.split(':') : []) : null;
+  const groups = t === null ? h : [...h, ...Array(8 - h.length - t.length).fill('0'), ...t];
+  if (groups.length !== 8) return null;
+  const out = [];
+  for (const g of groups) { const n = parseInt(g, 16); if (!(n >= 0 && n <= 0xffff)) return null; out.push(n >> 8, n & 255); }
+  return out;
+}
+
+/** IPv4-ul înglobat într-o adresă IPv6 (mapată, compatibilă, NAT64, 6to4) sau null. */
+export function embeddedIp4(ip) {
+  const b = ip6Bytes(ip); if (!b) return null;
+  const zero = (from, to) => b.slice(from, to).every((x) => x === 0);
+  const tail = `${b[12]}.${b[13]}.${b[14]}.${b[15]}`;
+  if (zero(0, 10) && b[10] === 0xff && b[11] === 0xff) return tail;                 // ::ffff:a.b.c.d (și forma hex ::ffff:7f00:1)
+  if (zero(0, 8) && b[8] === 0xff && b[9] === 0xff && b[10] === 0 && b[11] === 0) return tail; // ::ffff:0:a.b.c.d (SIIT)
+  if (zero(0, 12) && !zero(12, 16) && !(zero(12, 15) && b[15] === 1)) return tail;    // ::a.b.c.d (IPv4-compatibil, învechit)
+  if (b[0] === 0 && b[1] === 0x64 && b[2] === 0xff && b[3] === 0x9b) return tail;     // 64:ff9b::/32 (NAT64, inclusiv 64:ff9b:1::/48)
+  if (b[0] === 0x20 && b[1] === 0x02) return `${b[2]}.${b[3]}.${b[4]}.${b[5]}`;      // 2002::/16 (6to4)
+  return null;
+}
+
 export function isPrivateIp(ip) {
   if (net.isIPv4(ip)) {
     const [a, b] = ip.split('.').map(Number);
@@ -29,11 +57,15 @@ export function isPrivateIp(ip) {
     );
   }
   if (net.isIPv6(ip)) {
-    const l = ip.toLowerCase();
-    if (l === '::1' || l === '::') return true;
-    if (/^f[cd]/.test(l) || /^fe[89ab]/.test(l)) return true;
-    const m = l.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
-    if (m) return isPrivateIp(m[1]);
+    const b = ip6Bytes(ip); if (!b) return true;
+    if (b.slice(0, 15).every((x) => x === 0) && b[15] <= 1) return true;   // :: și ::1
+    const v4 = embeddedIp4(ip);
+    if (v4) return isPrivateIp(v4);
+    if ((b[0] & 0xfe) === 0xfc) return true;                               // fc00::/7 (ULA)
+    if (b[0] === 0xfe && (b[1] & 0x80) === 0x80) return true;              // fe80::/10 (link-local) și fec0::/10 (site-local)
+    if (b[0] === 0xff) return true;                                        // ff00::/8 (multicast)
+    if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x0d && b[3] === 0xb8) return true; // 2001:db8::/32 (documentație)
+    if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0 && b[3] === 0) return true;       // 2001::/32 (Teredo)
     return false;
   }
   return true;
@@ -43,6 +75,8 @@ const ip4ToInt = (ip) => ip.split('.').reduce((n, o) => (n << 8) + Number(o), 0)
 
 /** Un IP/host e permis de lista `rules`? Reguli: CIDR IPv4, IP exact, nume de host exact sau sufix (.intranet.local). */
 export function matchesAllow(rules, { ip, host }) {
+  const v4 = ip && net.isIPv6(ip) ? embeddedIp4(ip) : null;
+  if (v4) ip = v4; // regulile IPv4 se aplică și adresei IPv4 înglobate (::ffff:10.0.0.5)
   for (const raw of rules) {
     const r = String(raw).trim().toLowerCase(); if (!r) continue;
     if (r.includes('/') && net.isIPv4(ip ?? '')) {
