@@ -1,12 +1,18 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SONDA — website security assessment</title><meta name="description" content="Clean-room platform for assessing and debugging website security, similar to scan.now. Node.js 24+, zero dependencies.">
+<link rel="canonical" href="https://sonda.chiuta.ro/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SONDA"><meta property="og:title" content="SONDA — website security assessment">
+<meta property="og:description" content="Clean-room platform for assessing and debugging website security, similar to scan.now. Node.js 24+, zero dependencies."><meta property="og:url" content="https://sonda.chiuta.ro/"><meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SONDA", "description": "Clean-room platform for assessing and debugging website security, similar to scan.now. Node.js 24+, zero dependencies.", "url": "https://sonda.chiuta.ro/", "applicationCategory": "SecurityApplication", "operatingSystem": "Linux, macOS, Windows (Node.js 24+)", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://github.com/chiuta/SONDA/blob/main/LICENSE", "author": {"@type": "Person", "name": "Alexandru-Ionuț Chiuță", "alternateName": "Alexio", "url": "https://chiuta.ro/"}}</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; img-src data:">
 <style>:root{--bg:#0b1020;--fg:#e8ecf5;--mut:#9aa7c7;--card:#141b34;--acc:#4cc9f0;--acc2:#b5179e;--ok:#4ade80}
 @media(prefers-color-scheme:light){:root{--bg:#f6f8fc;--fg:#10162b;--mut:#4a5675;--card:#fff;--acc:#0b6fa4;--acc2:#a1127f;--ok:#15803d}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
 a{color:var(--acc)}header{padding:56px 20px 28px;text-align:center;background:radial-gradient(1200px 400px at 50% -10%,color-mix(in srgb,var(--acc) 25%,transparent),transparent)}
-.logo{font-size:56px;letter-spacing:.2em;font-weight:800;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{margin:0;line-height:1.5;font-size:56px;letter-spacing:.2em;font-weight:800;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{max-width:760px;margin:12px auto 0;color:var(--mut);font-size:19px}
 .btns{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--acc);text-decoration:none;font-weight:600}
 .btn.p{background:var(--acc);color:var(--bg)}main{max-width:980px;margin:0 auto;padding:12px 20px 60px}
@@ -19,7 +25,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 .langs button[aria-pressed=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .note{color:var(--mut);font-size:14px;border-inline-start:3px solid var(--acc2);padding-inline-start:12px;margin-top:28px}
 footer{text-align:center;color:var(--mut);padding:24px;font-size:14px}</style></head><body>
-<header><div class="logo">SONDA</div><p class="tag" id="tagline"></p>
+<header><h1 class="logo">SONDA</h1><p class="tag" id="tagline"></p>
 <div class="btns"><a class="btn p" href="https://github.com/chiuta/SONDA">GitHub</a><a class="btn" id="readme" href="https://github.com/chiuta/SONDA#readme"></a></div>
 <nav class="langs" id="langs" aria-label="Language"></nav></header>
 <main><h2 id="h-features"></h2><div class="grid" id="features"></div>
