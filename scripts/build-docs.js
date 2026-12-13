@@ -1,6 +1,7 @@
 // Generează din site/strings.json: README-urile traduse (docs/readme/README.<cod>.md) și pagina de prezentare (docs/index.html).
 //   node scripts/build-docs.js
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const S = JSON.parse(fs.readFileSync(new URL('site/strings.json', root), 'utf8'));
 const REPO = 'https://github.com/chiuta/SONDA';
@@ -35,7 +36,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
 .note{color:var(--mut);font-size:14px;border-inline-start:3px solid var(--acc2);padding-inline-start:12px;margin-top:28px}
 footer{text-align:center;color:var(--mut);padding:24px;font-size:14px}`;
 const features = ['f1', 'f2', 'f3', 'f4', 'f5'];
-const html = `<!doctype html>
+let html = `<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SONDA — website security assessment</title><meta name="description" content="${esc(S.strings.en.tagline)}">
 <link rel="canonical" href="https://sonda.chiuta.ro/">
@@ -73,5 +74,8 @@ var nv=document.getElementById('langs');codes.forEach(function(c){var b=document
 set(pick());
 </script></body></html>`;
 fs.mkdirSync(new URL('docs/', root), { recursive: true });
+// script-src pe hash-uri SHA-256 (fără 'unsafe-inline'); scripturile type=application/ld+json sunt date, nu cod
+const scriptHashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+html = html.replace("script-src 'unsafe-inline'", `script-src ${scriptHashes.join(' ')}`);
 fs.writeFileSync(new URL('docs/index.html', root), html);
 console.log(`${codes.length} README-uri + docs/index.html`);

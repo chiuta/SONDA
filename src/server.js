@@ -23,9 +23,12 @@ import { renderHistory, renderDiff } from './report/history.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const INDEX = fs.readFileSync(path.join(here, '..', 'public', 'index.html'));
 
+// Pagina de start are un singur script inline: îl autorizăm prin hash SHA-256, nu prin 'unsafe-inline'.
+const INDEX_HASHES = [...INDEX.toString('utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
+const INDEX_CSP = `default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' ${INDEX_HASHES.join(' ')}; frame-ancestors 'none'; base-uri 'none'`;
 const SEC_HEADERS = {
   'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer',
-  'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+  'content-security-policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'",
   'cache-control': 'no-store',
 };
 
@@ -121,7 +124,7 @@ export function createServer({ dbFile = process.env.SONDA_DB ?? 'sonda.db', allo
     try {
       const url = new URL(req.url, 'http://x');
       const ip = req.socket.remoteAddress ?? '?'; let m;
-      if (req.method === 'GET' && url.pathname === '/') { res.writeHead(200, { ...SEC_HEADERS, 'content-type': 'text/html; charset=utf-8' }); return res.end(INDEX); }
+      if (req.method === 'GET' && url.pathname === '/') { res.writeHead(200, { ...SEC_HEADERS, 'content-security-policy': INDEX_CSP, 'content-type': 'text/html; charset=utf-8' }); return res.end(INDEX); }
       if (req.method === 'GET' && url.pathname === '/metrics') {
         const loop = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(ip);
         if (!(adminToken ? safeEq(bearer(req), adminToken) : loop)) return json(res, 401, { error: 'Neautorizat' });
