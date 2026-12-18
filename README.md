@@ -83,3 +83,11 @@ The detailed Romanian changelog/documentation is in [`docs/DOCUMENTATIE.ro.md`](
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE). Free software, no telemetry, no external dependencies.
+
+## Calitate și securitate
+
+- `npm test` (node --test): nu s-a încheiat în limita de timp pe o mașină supraîncărcată — nerulat.
+
+- Raportarea vulnerabilităților: vezi [SECURITY.md](SECURITY.md) (alexio@trom.tf).
+- Dependențele sunt urmărite de Dependabot (`.github/dependabot.yml`); actualizările de versiune majoră sunt excluse automat.
+- Licență: Apache-2.0.
