@@ -802,3 +802,15 @@ test('verificarea de domeniu aparține solicitantului: alt client nu vede, nu ș
   assert.equal((await call('GET', '/api/watches', null, own)).j.length, 1);
   srv.closeAllConnections(); srv.close();
 });
+
+test('redirect spre alt host: sondele rulează pe originea finală, activele se opresc, fără «curat» fals', async () => {
+  const b = http.createServer((q, r) => { if (q.url === '/.env') return r.end('DB_PASSWORD=x\nAPP_KEY=y\n'); r.writeHead(200, { 'content-type': 'text/html' }); r.end('ok'); });
+  await new Promise((r) => b.listen(0, '127.0.0.1', r));
+  const url = `http://localhost:${b.address().port}/`;
+  const { run } = await import('../src/checks/exposed.js');
+  const target = new URL('http://127.0.0.1:1/'); const page = { url, body: '', headers: {} };
+  const ex = await run({ target, page, opts: { allowPrivate: true } });
+  assert.ok(ex.some((f) => f.id === 'exp-/.env')); assert.ok(!ex.some((f) => f.id === 'exp-clean'));
+  assert.deepEqual((await runActive(target, page, { allowPrivate: true })).map((f) => f.id), ['act-unverified']);
+  b.closeAllConnections(); b.close();
+});

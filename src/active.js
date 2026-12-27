@@ -23,9 +23,14 @@ function discoverParams(page) {
 }
 
 export async function runActive(target, page, { allowPrivate = false, onProgress = () => {} } = {}) {
-  const origin = new URL(target.origin);
+  const final = new URL(page?.url ?? target.origin); // originea de după redirecturi
   const out = [];
-  const get = (u, o = {}) => safeFetch(u, { allowPrivate, maxBytes: 200_000, followRedirects: false, ...o });
+  // Alt host decât cel verificat: nu trimitem teste active acolo.
+  if (final.hostname !== new URL(target.origin).hostname)
+    return [F('act-unverified', 'active', 'info', `Teste active nerulate: adresa redirecționează spre ${final.host}, neverificat`, { fix: 'Verificați acel domeniu și scanați-l direct.' })];
+  const origin = new URL(final.origin);
+  let redirected = 0;
+  const get = async (u, o = {}) => { const r = await safeFetch(u, { allowPrivate, maxBytes: 200_000, followRedirects: false, ...o }); if (r.status >= 300 && r.status < 400) redirected++; return r; };
 
   onProgress({ step: 'active-cors', message: 'CORS reflectat' });
   try {
@@ -100,7 +105,7 @@ export async function runActive(target, page, { allowPrivate = false, onProgress
         risk: 'Parametrul ajunge neparametrizat într-o interogare SQL.', fix: 'Folosiți interogări parametrizate/ORM; dezactivați afișarea erorilor.', evidence: u.href }));
     } catch { /* ignoră */ }
   }
-  if (!out.some((f) => f.severity !== 'pass' && f.severity !== 'info'))
+  if (!out.some((f) => f.severity !== 'pass' && f.severity !== 'info') && !redirected)
     out.push(F('act-clean', 'active', 'pass', 'Testele active nu au găsit probleme'));
   return out;
 }

@@ -43,8 +43,9 @@ const FIXES = {
   low: 'Eliminați fișierul din producție.', info: 'Verificați dacă expunerea este intenționată.',
 };
 
-export async function run({ target, opts }) {
-  const base = new URL(target.origin);
+export async function run({ target, page, opts }) {
+  const base = new URL(new URL(page?.url ?? target.origin).origin); // originea de după redirecturi
+  let redirected = 0;
   const out = [];
 
   // Baseline „soft 404": o cale aleatoare
@@ -60,6 +61,7 @@ export async function run({ target, opts }) {
       const item = queue.shift();
       try {
         const r = await safeFetch(new URL(item.p, base), { allowPrivate: opts.allowPrivate, maxBytes: 16384, followRedirects: false });
+        if (r.status >= 300 && r.status < 400 && !item.good) redirected++;
         if (r.status !== 200) continue;
         if (baseline && baseline.status === 200 && r.body === baseline.body) continue; // soft-404 (aceeași pagină ca pentru o cale inexistentă)
         if (!item.sig.test(r.body)) continue;
@@ -77,7 +79,7 @@ export async function run({ target, opts }) {
 
   if (!out.some((f) => f.id === 'exp-sectxt')) out.push(F('exp-sectxt', 'exposed', 'info', 'Lipsește /.well-known/security.txt', {
     fix: 'Publicați un security.txt (RFC 9116) cu Contact: și Expires:.' }));
-  if (!out.some((f) => f.severity !== 'pass' && f.severity !== 'info' && f.id.startsWith('exp-/')))
+  if (!out.some((f) => f.severity !== 'pass' && f.severity !== 'info' && f.id.startsWith('exp-/')) && !redirected)
     out.push(F('exp-clean', 'exposed', 'pass', 'Nicio cale sensibilă din lista verificată nu este expusă'));
   return out;
 }
