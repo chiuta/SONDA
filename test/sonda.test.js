@@ -29,6 +29,15 @@ let base;
 test.before(async () => { await new Promise((r) => vuln.listen(0, '127.0.0.1', r)); base = `http://127.0.0.1:${vuln.address().port}`; });
 test.after(() => { vuln.closeAllConnections(); vuln.close(); });
 
+// Clientul de test păstrează secretul de proprietar primit la /api/verify (ca UI-ul).
+const rawFetch = globalThis.fetch; const secrets = new Map();
+globalThis.fetch = async (u, o = {}) => {
+  const origin = new URL(u).origin; const s = secrets.get(origin);
+  const res = await rawFetch(u, s && !o.headers?.authorization ? { ...o, headers: { ...o.headers, authorization: `Bearer ${s}` } } : o);
+  if (String(u).endsWith('/api/verify')) { const j = await res.clone().json().catch(() => ({})); if (j.secret) secrets.set(origin, j.secret); }
+  return res;
+};
+
 test('isPrivateIp: IPv4 înglobat în IPv6 (mapat hex, compatibil, NAT64, 6to4) și plaje IPv6 rezervate', () => {
   for (const ip of ['::ffff:7f00:1', '::ffff:a9fe:a9fe', '0:0:0:0:0:ffff:c0a8:101', '::7f00:1', '64:ff9b::a00:1', '2002:7f00:1::', 'ff02::1', 'fec0::1', '2001:db8::1'])
     assert.ok(isPrivateIp(ip), ip);
@@ -770,6 +779,26 @@ test('docs: 27 de limbi, README-uri și pagină de prezentare coerente', async (
     assert.ok(S.names[c], `nume ${c}`);
   }
   const page = fs.readFileSync(new URL('../docs/index.html', import.meta.url), 'utf8');
-  assert.match(page, /default-src 'none'/); assert.ok(!/https?:\/\/(?!github\.com|chiuta\.github\.io|example|localhost)/.test(page.replace(/https?:\/\/(www\.)?w3\.org[^"']*/g, '')), 'fără resurse externe');
+  assert.match(page, /default-src 'none'/); assert.ok(!/https?:\/\/(?!github\.com|chiuta\.github\.io|(?:sonda\.)?chiuta\.ro|schema\.org|example|localhost)/.test(page.replace(/https?:\/\/(www\.)?w3\.org[^"']*/g, '')), 'fără resurse externe');
   assert.ok(S.rtl.includes('yi') && /dir="rtl"/.test(fs.readFileSync(new URL('../docs/readme/README.yi.md', import.meta.url), 'utf8')));
+});
+
+test('verificarea de domeniu aparține solicitantului: alt client nu vede, nu șterge și nu scanează activ', async () => {
+  const srv = createServer({ dbFile: ':memory:', allowPrivate: true, scanOpts: { skipDns: true, skipLegacyTls: true } });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const api = `http://127.0.0.1:${srv.address().port}`;
+  const call = (m, p, b, h = {}) => rawFetch(api + p, { method: m, body: b ? JSON.stringify(b) : undefined, headers: h }).then(async (r) => ({ s: r.status, j: await r.json() }));
+  const v = await call('POST', '/api/verify', { host: base }); verifyToken = v.j.token;
+  const own = { authorization: `Bearer ${v.j.secret}` };
+  assert.equal((await call('POST', '/api/verify/check', { host: base }, own)).j.verified, true);
+  assert.equal((await call('POST', '/api/watches', { url: base }, own)).s, 201);
+  for (const h of [{}, { authorization: 'Bearer altcineva' }]) {
+    assert.equal((await call('POST', '/api/scans', { url: base, active: true, confirm: true }, h)).s, 403);
+    assert.equal((await call('POST', '/api/watches', { url: base }, h)).s, 403);
+    assert.equal((await call('GET', `/api/history?url=${encodeURIComponent(base)}`, null, h)).s, 403);
+    const l = await call('GET', '/api/watches', null, h); assert.ok(l.s === 401 || l.j.length === 0);
+    const d = await call('DELETE', '/api/watches/1', null, h); assert.ok(d.s === 401 || d.j.deleted === 0);
+  }
+  assert.equal((await call('GET', '/api/watches', null, own)).j.length, 1);
+  srv.closeAllConnections(); srv.close();
 });

@@ -6,6 +6,7 @@ on:
 permissions: {}
 jobs:
   scan:
+    if: vars.SITE_URL != '' # fără variabila SITE_URL jobul este sărit
     runs-on: ubuntu-26.04
     permissions: { security-events: write, contents: read }
     steps:

@@ -150,6 +150,9 @@ export function createServer({ dbFile = process.env.SONDA_DB ?? 'sonda.db', allo
         return json(res, 200, { revoked: store.revokeKey(decodeURIComponent(m[1])) });
       }
       const apiKey = keyOf(req);
+      // Verificarea de domeniu aparține solicitantului: cheia API sau, fără chei, secretul de proprietar primit la /api/verify.
+      const secret = bearer(req);
+      const who = apiKey ? `k:${sha(secret)}` : (!requireKey && secret ? `o:${sha(secret)}` : null);
       if (requireKey && req.method !== 'GET' && !apiKey && (url.pathname.startsWith('/api/scans') || url.pathname.startsWith('/api/watches') || url.pathname.startsWith('/api/verify')))
         return json(res, 401, { error: 'Cheie API necesară (Authorization: Bearer ...)' });
       if (req.method === 'POST' && url.pathname === '/api/scans') {
@@ -157,10 +160,10 @@ export function createServer({ dbFile = process.env.SONDA_DB ?? 'sonda.db', allo
         let target; try { target = normalizeTarget(body.url); } catch { return json(res, 400, { error: 'URL/domeniu invalid' }); }
         if (body.active) {
           if (body.confirm !== true) return json(res, 400, { error: 'Testele active cer confirmarea explicită că sunteți autorizat (confirm:true).' });
-          const o = store.owner(target.host);
+          const o = store.owner(target.host, who);
           if (!o?.verified) return json(res, 403, { error: 'Domeniul nu este verificat. Folosiți /api/verify, apoi /api/verify/check.' });
         }
-        if (body.render && !store.owner(target.host)?.verified) return json(res, 403, { error: 'Randarea JavaScript cere domeniu verificat.' });
+        if (body.render && !store.owner(target.host, who)?.verified) return json(res, 403, { error: 'Randarea JavaScript cere domeniu verificat.' });
         if (body.render && !findChrome()) return json(res, 501, { error: 'Chrome/Chromium nu este instalat pe server (CHROME_PATH).' });
         const client = apiKey ?? ip;
         if (waiting.length >= maxQueue) { stats.rejected++; res.writeHead(503, { ...SEC_HEADERS, 'content-type': 'application/json', 'retry-after': '30' }); return res.end(JSON.stringify({ error: 'Coada este plină; reîncercați în curând.' })); }
@@ -168,7 +171,7 @@ export function createServer({ dbFile = process.env.SONDA_DB ?? 'sonda.db', allo
         if (limited(apiKey ?? ip)) return json(res, 429, { error: 'Prea multe scanări; reîncercați mai târziu.' });
         const id = store.newReport(target.href);
         clients.set(client, (clients.get(client) ?? 0) + 1);
-        job(id, target.href, !!body.active, Math.min(Number(body.pages) || 1, store.owner(target.host)?.verified ? 200 : 10), !!body.render, client);
+        job(id, target.href, !!body.active, Math.min(Number(body.pages) || 1, store.owner(target.host, who)?.verified ? 200 : 10), !!body.render, client);
         return json(res, 202, { id, status: 'queued', report: `/r/${id}`, api: `/api/scans/${id}` });
       }
 
@@ -192,25 +195,25 @@ export function createServer({ dbFile = process.env.SONDA_DB ?? 'sonda.db', allo
       }
       if (req.method === 'GET' && (url.pathname === '/api/history' || url.pathname === '/h')) {
         let t; try { t = normalizeTarget(url.searchParams.get('url')); } catch { return json(res, 400, { error: 'URL invalid' }); }
-        if (!store.owner(t.host)?.verified) return json(res, 403, { error: 'Istoricul este disponibil doar pentru domenii verificate.' });
+        if (!store.owner(t.host, who)?.verified) return json(res, 403, { error: 'Istoricul este disponibil doar pentru domenii verificate.' });
         const rows = store.history(t.href);
         if (url.pathname === '/api/history') return json(res, 200, rows);
         res.writeHead(200, { ...SEC_HEADERS, 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'", 'content-type': 'text/html; charset=utf-8' });
         return res.end(renderHistory(t.href, rows));
       }
       if (url.pathname === '/api/watches') {
-        if (req.method === 'GET') return json(res, 200, store.listWatches());
+        if (req.method === 'GET') return who ? json(res, 200, store.listWatches(who)) : json(res, 401, { error: 'Autentificare necesară (Authorization: Bearer ...)' });
         if (req.method === 'POST') {
           const b = await readBody(req);
           let t; try { t = normalizeTarget(b.url); } catch { return json(res, 400, { error: 'URL invalid' }); }
-          if (!store.owner(t.host)?.verified) return json(res, 403, { error: 'Monitorizarea periodică cere domeniu verificat.' });
+          if (!store.owner(t.host, who)?.verified) return json(res, 403, { error: 'Monitorizarea periodică cere domeniu verificat.' });
           if (b.webhook) { try { const wu = new URL(b.webhook); if (!/^https?:$/.test(wu.protocol)) throw 0; await assertPublicHost(wu.hostname, { allowPrivate }); } catch { return json(res, 400, { error: 'Webhook invalid sau privat' }); } }
           if (b.email && (!isEmail(b.email) || !mailer)) return json(res, 400, { error: mailer ? 'Adresă de e-mail invalidă' : 'Serverul nu are SMTP configurat (SONDA_SMTP_URL)' });
-          store.addWatch(t.href, Math.max(1, Math.min(720, Number(b.everyHours) || 24)), b.webhook, b.email);
+          store.addWatch(t.href, Math.max(1, Math.min(720, Number(b.everyHours) || 24)), b.webhook, b.email, who);
           return json(res, 201, { ok: true });
         }
       }
-      if (req.method === 'DELETE' && (m = url.pathname.match(/^\/api\/watches\/(\d+)$/))) return json(res, 200, { deleted: store.delWatch(Number(m[1])) });
+      if (req.method === 'DELETE' && (m = url.pathname.match(/^\/api\/watches\/(\d+)$/))) return who ? json(res, 200, { deleted: store.delWatch(Number(m[1]), who) }) : json(res, 401, { error: 'Autentificare necesară (Authorization: Bearer ...)' });
       if (req.method === 'GET' && (m = url.pathname.match(/^\/r\/([\w-]{22})$/))) {
         const r = store.get(m[1]);
         if (!r) { res.writeHead(404, SEC_HEADERS); return res.end('Raport negăsit sau expirat (păstrare 30 de zile).'); }
@@ -222,16 +225,17 @@ export function createServer({ dbFile = process.env.SONDA_DB ?? 'sonda.db', allo
       if (req.method === 'POST' && url.pathname === '/api/verify') {
         const { host } = await readBody(req);
         let h; try { h = normalizeTarget(host).host; } catch { return json(res, 400, { error: 'Domeniu invalid' }); }
-        const o = store.ensureOwner(h, newToken());
-        return json(res, 200, { verified: !!o.verified, ...instructions(h, o.token) });
+        const fresh = who || requireKey ? null : crypto.randomBytes(24).toString('base64url');
+        const o = store.ensureOwner(h, who ?? `o:${sha(fresh)}`, newToken());
+        return json(res, 200, { verified: !!o.verified, ...instructions(h, o.token), ...(fresh ? { secret: fresh, secretNote: 'Păstrați secretul: trimiteți-l ca Authorization: Bearer la celelalte cereri.' } : {}) });
       }
       if (req.method === 'POST' && url.pathname === '/api/verify/check') {
         const { host } = await readBody(req);
         let h; try { h = normalizeTarget(host).host; } catch { return json(res, 400, { error: 'Domeniu invalid' }); }
-        const o = store.owner(h); if (!o) return json(res, 404, { error: 'Cereți mai întâi /api/verify' });
+        const o = store.owner(h, who); if (!o) return json(res, 404, { error: 'Cereți mai întâi /api/verify' });
         if (o.verified) return json(res, 200, { verified: true, method: o.method });
         const r = await checkOwnership(h, o.token, { allowPrivate });
-        if (r.ok) store.markVerified(h, r.method);
+        if (r.ok) store.markVerified(h, who, r.method);
         return json(res, 200, { verified: r.ok, method: r.method ?? null });
       }
       res.writeHead(404, SEC_HEADERS); res.end('Not found');

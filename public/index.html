@@ -22,9 +22,9 @@ fieldset{margin-top:1rem;border:1px solid #8886;border-radius:8px}.row{display:f
 <button>Scanează</button></form><progress id="pg" hidden></progress><div id="msg" role="status" aria-live="polite"></div>
 <script>
 const $ = (i) => document.getElementById(i), msg = (t) => { $('msg').textContent = t; };
-const hdr = () => ({ 'content-type': 'application/json', ...($('key').value ? { authorization: `Bearer ${$('key').value}` } : {}) });
+const hdr = () => ({ 'content-type': 'application/json', ...($('key').value || localStorage.getItem('sonda.owner') ? { authorization: `Bearer ${$('key').value || localStorage.getItem('sonda.owner')}` } : {}) });
 const post = (p, b) => fetch(p, { method: 'POST', headers: hdr(), body: JSON.stringify(b) }).then((r) => r.json());
-$('v').onclick = async () => { const r = await post('/api/verify', { host: $('u').value }); msg(r.error ?? `Publicați TXT ${r.dns.name} = ${r.token}\nSAU fișierul ${r.file.url} cu conținutul ${r.token}`); };
+$('v').onclick = async () => { const r = await post('/api/verify', { host: $('u').value }); if (r.secret) localStorage.setItem('sonda.owner', r.secret); msg(r.error ?? `Publicați TXT ${r.dns.name} = ${r.token}\nSAU fișierul ${r.file.url} cu conținutul ${r.token}`); };
 $('k').onclick = async () => { const r = await post('/api/verify/check', { host: $('u').value }); msg(r.error ?? (r.verified ? `Verificat (${r.method}).` : 'Încă neverificat.')); };
 $('h').onclick = () => { const u = $('u').value.trim(); if (u) location.href = `/h?url=${encodeURIComponent(u)}`; };
 $('f').onsubmit = async (e) => { e.preventDefault(); msg('Se pornește…'); $('pg').hidden = false;
